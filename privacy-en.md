@@ -4,7 +4,7 @@ title: Komirka — Privacy policy
 
 # Komirka — Privacy policy
 
-*Effective: 26 November 2026 · Applies to the Komirka Chrome extension, version 1.0.0 and later.*
+*Effective: 1 December 2026 · Applies to the Komirka Chrome extension, version 1.0.0 and later.*
 *[Українською](privacy-uk.md)*
 
 Komirka replaces Chrome's New Tab page with a shortcut grid and can archive your open tabs into
@@ -27,6 +27,11 @@ All of this is stored only by Chrome itself, on your device or in your own Chrom
 (address, title, tab group, last-used time) and to manage bookmarks. It uses them only to save tabs
 into its own bookmark folder and close them. It never reads page contents and never touches bookmarks
 outside its own folder. Turning the archive off gives these permissions back.
+
+**Import from bookmarks.** When you press "Import from bookmarks", Komirka asks for permission to read your
+bookmarks (unless the archive already has it). It shows your bookmark folders so you can pick sites, and copies
+the address and title of the ones you pick into your shortcuts. It never changes or sends your bookmarks, and
+gives the permission back when you close the import (unless the archive uses it).
 
 **Toolbar button.** When you click the Komirka button, it reads the address and title of the current tab
 only, so you can add it to your New Tab.
