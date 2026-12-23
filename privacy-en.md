@@ -4,12 +4,12 @@ title: Komirka — Privacy policy
 
 # Komirka — Privacy policy
 
-*Effective: 23 December 2026 · Applies to the Komirka Chrome extension, version 1.0.0 and later (site icons from the network and the bookmarks bar: version 1.2.0 and later; the Drawer and tab group colours: version 1.4.0 and later).*
+*Effective: 23 December 2026 · Applies to the Komirka Chrome extension, version 1.0.0 and later (site icons from the network and the bookmarks bar: version 1.2.0 and later; the Drawer and tab group colours: version 1.4.0 and later; the feedback and uninstall pages: version 1.5.0 and later).*
 *[Українською](privacy-uk.md)*
 
 Komirka replaces Chrome's New Tab page with a shortcut grid and can archive your open tabs into
 bookmarks on a schedule. It has **no servers, no accounts, no analytics and no ads**. The developer
-never receives your shortcuts, tabs, bookmarks or browsing data.
+never receives your shortcuts, tabs, bookmarks or browsing data, only what you choose to write in a feedback form.
 
 ## What stays in your browser
 
@@ -17,7 +17,7 @@ All of this is stored only by Chrome itself, on your device or in your own Chrom
 
 | What | Where | Why |
 |---|---|---|
-| Your shortcuts and the sites in your Drawer (address, title, position), grid size, background, archive retention and display settings, the colours of archived tab groups (by day, device and group name) | `chrome.storage.sync` — your Chrome profile; Chrome syncs it to your other devices if Chrome sync is on | To show the same New Tab on all your devices, and to reopen an archived tab group in its colour |
+| Your shortcuts and the sites in your Drawer (address, title, position), grid size, background, archive retention and display settings, the name for the greeting if you enter one, the colours of archived tab groups (by day, device and group name) | `chrome.storage.sync` — your Chrome profile; Chrome syncs it to your other devices if Chrome sync is on | To show the same New Tab on all your devices, and to reopen an archived tab group in its colour |
 | The time Komirka first ran on your account | `chrome.storage.sync` | Early access: installs from before its end keep Pro 3 more months |
 | Archive settings of this device (on/off, schedule, device name), the archive folder id, scheduler state, photo rotation state, whether the bookmarks bar is on | `chrome.storage.local` — this device only | To run the archive, the background and the bookmarks bar on this device |
 | For each site on your grid or in your Drawer: where its sharp icon was found (the site itself, Google, or none) | `chrome.storage.local` — this device only | So the icon is not looked up again on every New Tab |
@@ -70,6 +70,13 @@ Only while a photo background is selected, or when you click a photo preview in 
 request asks for a random featured picture of the chosen topic. It contains no personal data; it
 carries the extension name, its version and the address of this site, as Wikimedia asks of all apps.
 Wikimedia's privacy policy: <https://foundation.wikimedia.org/wiki/Policy:Privacy_policy>.
+
+**Feedback and uninstall pages — this site and Google Forms** (from version 1.5.0). "Report a bug or send feedback" in
+the settings opens a page of this site, and so does the browser after you remove Komirka. Nothing about you, your
+settings or your installation is added to the address. This site is hosted by GitHub, which sees your IP address, as any
+website does. Each page links to a Google Form that you may fill in or ignore: no sign-in, no e-mail collection, the
+contact field is optional. Your answers are stored by Google and read by the developer. GitHub's privacy statement:
+<https://docs.github.com/site-policy/privacy-policies/github-privacy-statement>.
 
 **Early access: no purchases, no licence checks.** Komirka is in early access: all features are included,
 there is nothing to buy inside the extension, and it makes no licence checks and no requests to any payment
