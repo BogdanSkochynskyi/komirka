@@ -4,7 +4,7 @@ title: Komirka — Privacy policy
 
 # Komirka — Privacy policy
 
-*Effective: 3 December 2026 · Applies to the Komirka Chrome extension, version 1.0.0 and later (site icons from the network and the bookmarks bar: version 1.2.0 and later).*
+*Effective: 23 December 2026 · Applies to the Komirka Chrome extension, version 1.0.0 and later (site icons from the network and the bookmarks bar: version 1.2.0 and later; the Drawer and tab group colours: version 1.4.0 and later).*
 *[Українською](privacy-uk.md)*
 
 Komirka replaces Chrome's New Tab page with a shortcut grid and can archive your open tabs into
@@ -17,21 +17,21 @@ All of this is stored only by Chrome itself, on your device or in your own Chrom
 
 | What | Where | Why |
 |---|---|---|
-| Your shortcuts (address, title, position), grid size, background, archive retention and display settings | `chrome.storage.sync` — your Chrome profile; Chrome syncs it to your other devices if Chrome sync is on | To show the same New Tab on all your devices |
+| Your shortcuts and the sites in your Drawer (address, title, position), grid size, background, archive retention and display settings, the colours of archived tab groups (by day, device and group name) | `chrome.storage.sync` — your Chrome profile; Chrome syncs it to your other devices if Chrome sync is on | To show the same New Tab on all your devices, and to reopen an archived tab group in its colour |
 | The time Komirka first ran on your account | `chrome.storage.sync` | Early access: installs from before its end keep Pro 3 more months |
 | Archive settings of this device (on/off, schedule, device name), the archive folder id, scheduler state, photo rotation state, whether the bookmarks bar is on | `chrome.storage.local` — this device only | To run the archive, the background and the bookmarks bar on this device |
-| For each site on your grid: where its sharp icon was found (the site itself, Google, or none) | `chrome.storage.local` — this device only | So the icon is not looked up again on every New Tab |
+| For each site on your grid or in your Drawer: where its sharp icon was found (the site itself, Google, or none) | `chrome.storage.local` — this device only | So the icon is not looked up again on every New Tab |
 | Up to 3 background photos | IndexedDB of the extension — this device only | So the New Tab never shows a blank background |
 | Archived tabs (page title and address) | Your Chrome bookmarks, in the archive folder the extension creates | This is the tab archive; you can see and delete these bookmarks in Chrome at any time |
 
 **Tab archive.** Only when you turn the archive on, Komirka asks for permission to read your open tabs
-(address, title, tab group, last-used time) and to manage bookmarks. It uses them only to save tabs
+(address, title, tab group and its colour, last-used time) and to manage bookmarks. It uses them only to save tabs
 into its own bookmark folder and close them. It never reads page contents and never touches bookmarks
 outside its own folder. Turning the archive off gives these permissions back.
 
 **Import from bookmarks.** When you press "Import from bookmarks", Komirka asks for permission to read your
 bookmarks (unless the archive already has it). It shows your bookmark folders so you can pick sites, and copies
-the address and title of the ones you pick into your shortcuts. It never changes or sends your bookmarks, and
+the address and title of the ones you pick into your shortcuts (or into the Drawer). It never changes or sends your bookmarks, and
 gives the permission back when you close the import (unless the archive uses it).
 
 **Bookmarks bar.** If you turn on "Bookmarks bar" in the settings, Komirka asks for permission to read your
@@ -39,23 +39,31 @@ bookmarks (unless the archive or the import already has it) and shows Chrome's b
 the New Tab. It never changes or sends your bookmarks. Turning the bar off gives the permission back (unless the
 archive uses it).
 
+**Opening a colour group.** "Open all in group" opens the group's shortcuts as one Chrome tab group with its name
+and colour. To name and colour it, Komirka asks for permission to manage tab groups (unless the archive already has
+it). It only creates that group; it does not read your other tabs or groups.
+
 **Toolbar button.** When you click the Komirka button, it reads the address and title of the current tab
-only, so you can add it to your New Tab.
+only, so you can add it to your New Tab or your Drawer.
 
 **Small site icons** (in the archive list, the bookmarks bar, the toolbar button) come from Chrome's own local icon
-cache; no request is made for them.
+cache; no request is made for them. The ready sets of the Drawer are the exception, see below.
 
 ## What leaves your browser
 
 Only these requests:
 
 **Site icons on the grid — the site itself, then Google** (from version 1.2.0). Chrome's own icon cache mostly holds
-small, blurry icons, so for each site on your grid Komirka loads a sharp icon: first `https://<site>/apple-touch-icon.png`
+small, blurry icons, so for each site on your grid or in your Drawer Komirka loads a sharp icon: first `https://<site>/apple-touch-icon.png`
 from the site itself, and only if it has none, Google's icon service (`www.google.com/s2/favicons`). Only the site's
 address is sent (for example `github.com`), never the page, path or anything you typed, and without a referrer. The site
 or Google sees your IP address, as with any image on the web. Sites that are not on the public internet (localhost,
 IP addresses, names like `nas.local`) are never looked up. Once found, the icon is remembered on this device and loaded
 from the browser cache. Google's privacy policy: <https://policies.google.com/privacy>.
+
+**Icons in the ready sets of the Drawer — Google** (from version 1.4.0). When you unfold a ready set, Komirka asks the
+same Google icon service for the icons of those sites in it that Chrome has no icon for. Only the sites' addresses from
+the built-in list are sent, not what you tick. Google sees your IP address. Sets you do not unfold cause no requests.
 
 **Background photos — Wikimedia Commons** (`commons.wikimedia.org`, images from `upload.wikimedia.org` / `thumb.wikimedia.org`).
 Only while a photo background is selected, or when you click a photo preview in the settings. The
